@@ -21,7 +21,27 @@
 | **桌面版** | macOS 应用（`.dmg`，双击安装） | 78 张 **AI 重绘美化牌面**（深蓝底 + 金线蚀刻插画） | **每台设备每天 2 次完整解读** | 解锁 ¥9.99，一次买断 |
 | **安卓版** | Android 应用（`.apk`） | 同桌面版 | 同桌面版 | 同桌面版 |
 
+解锁（¥9.99，一次买断）= 无限次完整解读 + 完整综合解读与「今天/这周/这个月」三段建议 + 导出 78 张 1167×2020 原图（可单张、可整包 zip），授权码一码一机、离线永久有效；明细见下文「解锁版具体多了什么」。
+
 网页版永远免费、不限次、不要授权码；桌面版与安卓版是同一套解读引擎的离线安装包，换成重绘牌面，并加上了「每天 2 次免费 + 解锁后无限次」的机制。当前版本：桌面版 / 安卓版均为 **1.0.0**。
+
+### 解锁版（¥9.99 一次买断）具体多了什么
+
+免费额度用完时，被锁住的只有两件事：**最后的综合解读**、**导出牌面原图**。抽牌、翻牌、洗牌仪式、78 张牌的单张牌义、塔罗牌组、占卜记录，免费版从头到尾都能用。付了这 ¥9.99 之后：
+
+| 权益 | 免费版 | 解锁版 |
+| --- | --- | --- |
+| 完整解读次数 | 每台设备每天 **2 次**，零点自动重置 | **无限次**，不限日期 |
+| 综合解读 | 免费额度用完后锁住（牌面与单张牌义仍给） | **完整解开**：大牌与小牌比例、领域重心、元素缺失、数字与逆位分布、前后半段走势、时间线、全场最重的一张牌 |
+| 三件事建议 | 随综合解读一起锁住 | **「今天 / 这周 / 这个月」三段具体建议** |
+| 单张牌面原图 | 只能在应用内看，不能存 | **导出 78 张 AI 原图**（JPG，1167×2020 高清）：塔罗牌组 → 点任意一张牌 → 「保存牌面原图」 |
+| 全部原图打包 | 不提供 | **一键打包 78 张**：塔罗牌组页底部「导出所有卡牌」；桌面版弹出保存框存为 zip，安卓版存到 `下载/幽曜塔罗/幽曜塔罗-牌面原图-78张.zip` |
+| 牌阵与牌库 | 9 种牌阵、78 张牌全开放 | 相同，不再额外限制 |
+| 有效期 | — | **永久有效**，不订阅、不按年付费、不联网校验 |
+| 设备与换机 | — | 一个 8 位授权码对应**一台设备**；重装、覆盖安装、重启都不会丢解锁状态，换机请提前说明 |
+| 网页版 | 无需解锁 | 网页版不含此机制，本身就是全部功能的免费版 |
+
+购买入口：应用内点「购买授权码」，按提示加作者 —— 小红书 **@JohnTsang848** / 微信 **@TsangBubu**（备注「塔罗」），说明要 macOS 还是安卓即可。
 
 ## 网页版
 
@@ -51,7 +71,7 @@
 - **免费与解锁**：
   - 免费：**每台设备每天 2 次完整解读**，零点自动重置，按设备本地计数，不需要注册账号。
   - 次数用完后，牌面照常抽、单张牌义照常看，只有最后那段「综合解读」被锁住，并列出免费版 / 解锁版权益对照。
-  - 解锁版：**无限次解读 + 导出 78 张牌面原图**（PNG，700×1212）。
+  - 解锁版：**无限次解读 + 完整综合解读与三件事建议 + 导出 78 张牌面原图**（JPG，1167×2020）**，可单张另存，也可在塔罗牌组页底部一键打包成 zip。完整权益对照见上文「解锁版具体多了什么」。
 - **授权方式**：¥9.99 一次买断，应用内点「购买授权码」会显示联系方式；拿到 8 位授权码后输入即可解锁。**本地离线校验，不联网、永久有效**；一个授权码对应一台设备，换机请提前说明。
 - **系统要求**：Apple 芯片（M 系列）Mac，macOS 27.3 及以上；当前安装包为 arm64 版本，暂未提供 Intel 版。
 - **安装**：双击 `.dmg` → 把「幽曜塔罗」拖进 Applications。首次打开若提示「无法验证开发者」，到「系统设置 → 隐私与安全性」点「仍要打开」，或右键应用 → 打开。
@@ -165,8 +185,8 @@ LICENSE
 **Desktop (macOS `.dmg`) and Android (`.apk`) builds are out now** — download from [Releases](https://github.com/JohnTsang848/ebonlight-tarot/releases/latest). Same engine, but with all 78 cards redrawn as dark-blue, gold-line etched illustrations, running fully offline:
 
 - **Free**: 2 complete readings per device per day. When the quota runs out, cards and single-card meanings still work — only the final synthesis paragraph is locked.
-- **Unlock (¥9.99, one-time)**: unlimited readings + export of the 78 full-resolution card illustrations.
-- Unlock codes are 8 characters, verified offline, not tied to any account; one code per device.
+- **Unlock (¥9.99, one-time)** — what you actually get: **unlimited readings** (free tier stops at 2 complete readings per device per day); the **full synthesis** (major/minor balance, element and number patterns, reversal ratio, timeline, the heaviest card) plus the **"today / this week / this month" advice** that the free tier locks; **export all 78 original card illustrations** (JPG, 1167×2020) — one by one from any card's page, or the whole set as a zip via "导出所有卡牌" at the bottom of the card atlas; **permanent, offline, no subscription**.
+- Unlock codes are 8 characters, verified offline, not tied to any account; one code per device (reinstalling or updating keeps the unlock).
 - Contact the author on Xiaohongshu (**@JohnTsang848**) or WeChat (**@TsangBubu**) to get a code.
 
 The web app runs by opening `index.html`, or `python3 -m http.server 8000`. Everything is static, so it deploys as-is to GitHub Pages.
