@@ -83,7 +83,7 @@
 
 1. 打开 [Releases](https://github.com/JohnTsang848/ebonlight-tarot/releases/latest)，按平台下载：
    - macOS：`EbonlightTarot-1.0.0-macOS.dmg`
-   - Android：`幽曜塔罗-1.0.0.apk`
+   - Android：`EbonlightTarot-1.0.0-Android.apk`
 2. 安装后先免费用，每天 2 次完整解读。
 3. 想无限次用、想拿到 78 张原图，就在应用内点「购买授权码」，或直接联系作者：
 
