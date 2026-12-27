@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="520" viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <radialGradient id="bgwands5" cx="50%" cy="42%" r="86%">
+    <stop offset="0%" stop-color="#33285a"/><stop offset="52%" stop-color="#241a40"/><stop offset="100%" stop-color="#171029"/>
+  </radialGradient>
+  <radialGradient id="halowands5" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#e8c890" stop-opacity=".16"/>
+    <stop offset="55%" stop-color="#c9a566" stop-opacity=".05"/>
+    <stop offset="100%" stop-color="#c9a566" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softwands5" x="-45%" y="-45%" width="190%" height="190%">
+    <feGaussianBlur stdDeviation="3.8"/>
+  </filter>
+</defs>
+<rect width="300" height="520" rx="14" fill="url(#bgwands5)"/>
+<ellipse cx="150" cy="256" rx="104" ry="146" fill="url(#halowands5)"/>
+<g filter="url(#softwands5)" opacity=".34"><g transform="translate(150 252) scale(1.16)"><g transform="translate(-40.0 -78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(40.0 -78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(0.0 0.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(-40.0 78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(40.0 78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g></g></g>
+<g transform="translate(150 252) scale(1.16)"><g transform="translate(-40.0 -78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(40.0 -78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(0.0 0.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(-40.0 78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g><g transform="translate(40.0 78.0)"><g stroke="#f4debb" stroke-opacity="1.0" stroke-width="6.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -32.8 v65.5"/><path d="M0 -5.6 L19.3 -22.5"/><path d="M0 10.6 L-19.3 -6.2"/></g></g></g>
+</svg>
