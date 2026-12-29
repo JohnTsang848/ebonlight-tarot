@@ -413,6 +413,10 @@ button::-moz-focus-inner{border: 0; padding: 0;}
 .fcard.used{pointer-events:none;box-shadow:none;background:linear-gradient(160deg,#1c1433,#100a1e); border-style:dashed;border-color:rgba(217,183,121,.3)}
 .fcard.used svg{opacity:0}
 .fannote{font-size:11.5px;color:#6d6483;text-align:center;line-height:1.7;margin:2px 0 0}
+/* ===== 开场动画：45°俯视 → 切洗 → 摊开 ===== */
+.fanwrap.dealing{overflow:hidden;padding-top:56px;padding-bottom:26px}
+.fan.dealing{transform-origin:50% 58%;transform-style:preserve-3d;will-change:transform}
+.fan.dealing .fcard{pointer-events:none;will-change:transform,opacity}
 .slot.empty .tcard{animation:none}
 .slot.empty .tcard .ph{border:1px dashed rgba(217,183,121,.28);background:rgba(217,183,121,.03); box-shadow:none;cursor:default}
 .slot.empty .tcard .ph svg{opacity:.22}
@@ -1437,6 +1441,7 @@ function startDraw(){
   showView('draw');
   const wrap = document.getElementById('fanWrap');
   if(wrap) wrap.scrollLeft = 0;
+  requestAnimationFrame(()=>requestAnimationFrame(playFanIntro));
 }
 
 function renderFan(){
@@ -1452,6 +1457,116 @@ function renderFan(){
   }
   fan.innerHTML = html;
 }
+
+/* ===== 开场动画：俯视牌叠 → 切牌 → 洗牌 → 摊成扇形（约 5 秒） ===== */
+let introToken = 0;
+let introFanAnim = null;
+let introCardAnims = [];
+function cancelFanIntro(){
+  introToken++;
+  if(introFanAnim){ try{ introFanAnim.cancel(); }catch(e){} introFanAnim = null; }
+  introCardAnims.forEach(a=>{ try{ a.cancel(); }catch(e){} });
+  introCardAnims = [];
+  const fan = document.getElementById('deckFan');
+  const wrap = document.getElementById('fanWrap');
+  if(fan) fan.classList.remove('dealing');
+  if(wrap) wrap.classList.remove('dealing');
+}
+function playFanIntro(){
+  const fan = document.getElementById('deckFan');
+  const wrap = document.getElementById('fanWrap');
+  if(!fan || !wrap) return;
+  const cards = Array.from(fan.querySelectorAll('.fcard'));
+  if(!cards.length) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  cancelFanIntro(); // 重新洗牌时停掉上一轮
+  const token = introToken;
+  wrap.scrollLeft = 0;
+
+  const DUR = 5000, N = cards.length;
+  // 牌叠中心取可视区中心，并换算成相对于 .fan 边框的内容坐标（含滚动/内边距）
+  const wr = wrap.getBoundingClientRect(), fr = fan.getBoundingClientRect();
+  const C = wr.left + wr.width / 2 - fr.left;
+  const small = wrap.clientWidth < 560;
+  const sep = Math.min(small ? 118 : 150, wrap.clientWidth * 0.30);
+  const tilt = small ? 48 : 55;
+  const fscale = small ? 1 : 1.04;
+  let seed = (N * 7919 + 13) >>> 0;
+  const rnd = ()=>{ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  // 量出每张牌到可视中心的位移，并读取它最终的扇形角度/弧度位移
+  const metas = cards.map((el,d)=>{
+    const cx = el.offsetLeft + el.offsetWidth / 2;
+    const sx = C - cx;
+    const t = N > 1 ? d / (N - 1) : .5;
+    const rot = parseFloat(el.style.getPropertyValue('--rot')) || 0;
+    const dy = parseFloat(el.style.getPropertyValue('--dy')) || 0;
+    return { el, sx, t, d, rot, dy,
+      lip:(N - 1 - d) * 0.07,   // 牌叠前侧厚度（向下露出的牌边）
+      z:d * 0.09,               // 牌叠纵向厚度
+      jit:(d % 2 ? 1 : -1) * (3 + rnd() * 6) };
+  });
+
+  wrap.classList.add('dealing');
+  fan.classList.add('dealing');
+  // 旋转/缩放原点必须对准「可视区中心」，而不是两千多像素宽的整幅扇形中点
+  fan.style.transformOrigin = `${C.toFixed(1)}px 73px`;
+  const note = document.getElementById('fanNote');
+  if(note) note.textContent = '正在切牌、洗牌，请稍候…';
+
+  // 整个牌面：约 45° 俯视，摊牌阶段缓缓放平
+  const tiltPose = `perspective(1500px) rotateX(${tilt}deg) translateY(8px) scale(${fscale})`;
+  introFanAnim = fan.animate([
+    { transform:tiltPose },
+    { transform:tiltPose, offset:.55 },
+    { transform:'perspective(1500px) rotateX(0deg) translateY(0) scale(1)', offset:.92 }
+  ], { duration:DUR, easing:'cubic-bezier(.25,.8,.3,1)', fill:'forwards' });
+
+  introCardAnims = metas.map(m=>{
+    const { el, sx, t, d, rot, dy, lip, z, jit } = m;
+    const side = t < .5 ? -1 : 1;
+    const riff = d % 2 ? 1 : -1;
+    // 外层位移不参与旋转（否则两千像素的居中量会被 5° 转角甩成上百像素 Y）；
+    // 牌面自身顺序与最终扇形一致：rotate → translateY
+    const P = (X,Y,Z,r,localY=0)=>
+      `translate3d(${X.toFixed(1)}px,${Y.toFixed(2)}px,${Z.toFixed(2)}px) rotate(${r}deg) translateY(${localY}px)`;
+    const S = (x=0,y=0,r=0,lift=0)=>P(sx+x, y+lip, z+lift, r, 0);
+    const F = P(0, 0, 0, rot, dy);
+    const spreadStart = .63 + Math.abs(t - .5) * 2 * .13; // 从中间向两边依次摊开
+    const kf = [
+      { transform:S(0,64,0,0), opacity:0, offset:0 },
+      { transform:S(), opacity:1, offset:.10, easing:'cubic-bezier(.2,.8,.3,1)' },
+      // 切牌：分成左右两半抬起、分开
+      { transform:S(side*sep,-10,side*5,16), offset:.20, easing:'cubic-bezier(.3,.8,.35,1)' },
+      { transform:S(side*sep,-8,side*5,16), offset:.28 },
+      // 两半从上方交换位置
+      { transform:S(0,-28,0,30), offset:.34, easing:'cubic-bezier(.45,0,.55,1)' },
+      { transform:S(-side*sep*.93,-8,-side*5,16), offset:.40, easing:'cubic-bezier(.3,.8,.35,1)' },
+      // 洗牌：两叠交错、快速抖动、合拢
+      { transform:S(-side*sep*.45,-4,-side*3,10), offset:.46 },
+      { transform:S(riff*15 + jit*.4,-2,riff*2,12), offset:.50 },
+      { transform:S(side*sep*.30,-5,side*2,10), offset:.54 },
+      { transform:S(-riff*12 - jit*.3,-2,-riff*2,12), offset:.58 },
+      { transform:S(), offset:.62 },
+      // 牌叠停顿，随后摊向各自的扇形位置
+      { transform:S(), offset:spreadStart },
+      { transform:F, offset:1, easing:'cubic-bezier(.16,.84,.28,1)' }
+    ];
+    return el.animate(kf, { duration:DUR, easing:'linear', fill:'forwards' });
+  });
+
+  Promise.allSettled(introCardAnims.map(a=>a.finished)).then(()=>{
+    if(token !== introToken) return; // 已被新一轮重洗取代
+    introCardAnims.forEach(a=>{ try{ a.cancel(); }catch(e){} });
+    introCardAnims = [];
+    if(introFanAnim){ try{ introFanAnim.cancel(); }catch(e){} introFanAnim = null; }
+    wrap.classList.remove('dealing');
+    fan.classList.remove('dealing');
+    if(typeof syncDrawUI === 'function') syncDrawUI();
+  });
+}
+
 
 function filledCount(){ return (state.slots || []).filter(Boolean).length; }
 function firstEmptySlot(){ return (state.slots || []).findIndex(x=>!x); }
