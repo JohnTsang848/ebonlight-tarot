@@ -413,10 +413,14 @@ button::-moz-focus-inner{border: 0; padding: 0;}
 #view-draw.locked .fanbox{max-height:0;opacity:0;margin-bottom:0;pointer-events:none;overflow:hidden}
 #view-draw.locked .deal:not(.star) .slot{max-width:248px}
 #view-draw.locked .draw-head{margin-bottom:26px}
-.fanwrap{overflow-x:auto;overflow-y:hidden;padding:34px 12px 8px;transition:padding-top .32s cubic-bezier(.2,.9,.3,1); -webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.fanwrap::-webkit-scrollbar{height:6px}
-.fanwrap::-webkit-scrollbar-thumb{background:rgba(217,183,121,.26);border-radius:6px}
-.fanwrap::-webkit-scrollbar-track{background:transparent}
+.fanwrap{overflow-x:auto;overflow-y:hidden;padding:34px 12px 8px;transition:padding-top .32s cubic-bezier(.2,.9,.3,1); -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(217,183,121,.45) transparent;cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-x}
+.fanwrap.dragging{cursor:grabbing}
+.fanwrap.dragging .fcard{cursor:grabbing}
+.fanwrap::-webkit-scrollbar{height:9px}
+.fanwrap::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:9px;margin:0 80px}
+.fanwrap::-webkit-scrollbar-thumb{background:rgba(217,183,121,.42);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+.fanwrap::-webkit-scrollbar-thumb:hover{background:rgba(217,183,121,.68);background-clip:padding-box}
+.fanwrap::-webkit-scrollbar-thumb:active{background:rgba(217,183,121,.8);background-clip:padding-box}
 /* 卡牌绕下方远点旋转，最左/最右两张的包围盒会横向甩出约 67px、向下甩出约 35px。 留足内边距与高度，外侧牌才不会被滚动容器裁掉（只用 46px 会切掉两边）。 */ .fan{position:relative;display:flex;align-items:flex-start;height:146px;width:max-content;padding:0 80px}
 .fcard{position:relative;flex:0 0 auto;width:62px;height:100px;margin-left:-31px;padding:0;cursor:pointer; border:1px solid rgba(217,183,121,.42);border-radius:9px;display:grid;place-items:center; transform-origin:50% 190%;transform:rotate(var(--rot,-6deg)) translateY(var(--dy,0px)); transition:transform .34s cubic-bezier(.2,.9,.3,1),box-shadow .3s,border-color .3s,opacity .3s; background: radial-gradient(circle at 50% 50%,rgba(217,183,121,.14),transparent 62%), repeating-linear-gradient(45deg,rgba(217,183,121,.08) 0 1px,transparent 1px 9px), repeating-linear-gradient(-45deg,rgba(217,183,121,.08) 0 1px,transparent 1px 9px), linear-gradient(160deg,#241a3d,#100a1e 60%,#1e1533); box-shadow:0 10px 22px -16px #000}
 .fcard svg{width:42%;height:42%;color:var(--gold);opacity:.8}
@@ -542,7 +546,7 @@ footer p{margin:0}
     </div>
     <div class="fanbox">
       <div class="fanwrap" id="fanWrap"><div class="fan" id="deckFan"></div></div>
-      <p class="fannote" id="fanNote">左右滑动浏览整副牌 · 点一下让牌伸出来，再点一下确认</p>
+      <p class="fannote" id="fanNote">滑动或按住拖动浏览整副牌 · 点一下让牌伸出来，再点一下确认</p>
     </div>
 
     <div class="deal" id="dealGrid"></div>
@@ -1649,7 +1653,7 @@ function syncDrawUI(){
       ? `已放入 ${filled} / ${n} 张 · 还要再挑 ${n - filled} 张`
       : '牌都在牌盘上了 · 可以直接定下来，也可以点某一张换掉';
     if(note) note.textContent = filled < n
-      ? '左右滑动浏览整副牌 · 点一下让牌伸出来，再点一下确认'
+      ? '滑动或按住拖动浏览整副牌 · 点一下让牌伸出来，再点一下确认'
       : '想换牌，点牌盘上的那张就行';
   } else if(state.phase === 'reveal'){
     btn.hidden = false;
@@ -1710,6 +1714,47 @@ document.getElementById('deckFan').addEventListener('click', async e => {
   renderSlots();
   syncDrawUI();
 });
+
+/* 桌面端：在牌堆空白或牌上按住左键拖动浏览（触屏/触控板走原生横向滑动）。
+   拖动超过阈值后拦截本次 click，避免松手时误选牌；普通点按不受影响。 */
+(function(){
+  const wrap = document.getElementById('fanWrap');
+  if(!wrap) return;
+  let down=false, moved=false, pid=null, sx=0, sl=0;
+  const killClick = ev=>{ ev.stopPropagation(); ev.preventDefault(); };
+  wrap.addEventListener('pointerdown', e=>{
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    if(wrap.classList.contains('dealing')) return;
+    down=true; moved=false; pid=e.pointerId; sx=e.clientX; sl=wrap.scrollLeft;
+  });
+  window.addEventListener('pointermove', e=>{
+    if(!down || e.pointerId!==pid) return;
+    const dx = e.clientX - sx;
+    if(!moved && Math.abs(dx) > 7){
+      moved = true;
+      wrap.classList.add('dragging');
+      try{ wrap.setPointerCapture(pid); }catch(_){}
+    }
+    if(moved){
+      wrap.scrollLeft = sl - dx;
+      e.preventDefault();
+    }
+  }, {passive:false});
+  const end = e=>{
+    if(!down || (e.pointerId!==pid && e.type!=='pointercancel')) return;
+    const wasMoved = moved;
+    down=false; moved=false;
+    wrap.classList.remove('dragging');
+    try{ wrap.releasePointerCapture(pid); }catch(_){}
+    if(wasMoved){
+      // click 在 pointerup 之后触发，用捕获阶段拦掉这一次误选
+      wrap.addEventListener('click', killClick, true);
+      setTimeout(()=>wrap.removeEventListener('click', killClick, true), 120);
+    }
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+})();
 
 /* 牌盘：选牌阶段问是否更换；翻牌阶段直接翻 */
 document.getElementById('dealGrid').addEventListener('click', async e => {
