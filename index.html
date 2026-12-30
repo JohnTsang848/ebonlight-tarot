@@ -221,6 +221,19 @@ textarea#question::placeholder{color:#6f6683}
 .mystery-line{margin:11px 0 0;font-size:12.5px;line-height:1.85;color:#9d93b8;font-style:italic}
 .mystery-line b{color:var(--gold-2);font-style:normal;font-weight:500;font-size:11.5px;letter-spacing:.14em;margin-right:7px}
 .synth .foot{font-size:11.5px;color:#7e7395;margin-top:16px;line-height:1.85;border-top:1px dashed rgba(217,183,121,.16);padding-top:12px}
+.reading-eg{margin-top:22px;border:1px solid rgba(217,183,121,.22);border-radius:16px;background:rgba(217,183,121,.05);overflow:hidden}
+.reading-eg summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:13.5px;color:var(--gold-2);letter-spacing:.05em;user-select:none}
+.reading-eg summary::-webkit-details-marker{display:none}
+.reading-eg summary::before{content:"?";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid rgba(217,183,121,.5);font-size:11px;margin-right:9px;color:var(--gold)}
+.reading-eg[open] summary{border-bottom:1px dashed rgba(217,183,121,.18)}
+#egTitle{margin-left:2px}
+.eg-body{padding:14px 18px 18px}
+.eg-q{font-size:13px;color:#e9ddc7;margin:0 0 6px;line-height:1.8}
+.eg-row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-top:1px dashed rgba(217,183,121,.12);font-size:12.5px;line-height:1.85;color:#b3a7c6}
+.eg-row b{color:var(--gold);font-weight:500;margin-right:7px;white-space:nowrap}
+.eg-story{margin:14px 0 0;padding:12px 14px;border-radius:11px;background:rgba(8,6,18,.4);font-size:13px;line-height:1.95;color:#d8cdea}
+.eg-tip{margin:12px 0 0;font-size:11.5px;color:#7e7395;line-height:1.85}
+@media(max-width:560px){.eg-row{grid-template-columns:1fr;gap:2px}}
 
 .synth{margin-top:34px;padding:clamp(22px,3.2vw,32px);border-radius:20px;border:1px solid var(--line);
   background:linear-gradient(165deg,rgba(46,31,74,.46),rgba(10,8,18,.72));box-shadow:0 26px 70px -46px #000}
@@ -549,6 +562,10 @@ footer p{margin:0}
     </div>
     <div id="readingCards"></div>
     <div class="synth" id="synthesis"></div>
+    <details class="reading-eg" id="readingExample">
+      <summary><span id="egTitle">看不懂？看一个完整示例</span></summary>
+      <div class="eg-body" id="readingExampleBody"></div>
+    </details>
     <div class="actions">
       <button class="cta" id="btnAgain">再占一次</button>
       <button class="ghost" id="btnCopy">复制解读</button>
@@ -2135,6 +2152,60 @@ function buildSynth(rd){
     <p class="foot">读法说明：逆位不取“反义”，通常按「内化、延迟、过量、未完成」四个方向理解；结局位是当前条件的延伸，不是判决。</p>`;
 }
 
+const READING_EXAMPLES = {
+  general:{
+    q:'例如：“最近做什么都提不起劲，我该怎么调整？”',
+    cards:[['过去','权杖十',false,'一个人扛了太多，担子不是今天才压上来的。'],
+           ['现在','圣杯四',true,'开始重新看见身边被忽略的机会，麻木感正在退。'],
+           ['未来','权杖首牌',false,'一个新的小开头正在形成，热情会从行动里长出来。']],
+    story:'三张牌连起来是一条“扛太多 → 麻木松动 → 重新起步”的轨迹。它不是预言你会一直累，而是提示：先卸下一件不必你扛的事，再用一个十分钟的小行动让自己动起来，比等状态完全恢复更实际。'
+  },
+  love:{
+    q:'例如：“这段关系还值得继续吗？”',
+    cards:[['过去','圣杯二',false,'曾有过真实的对等、靠近与互相回应。'],
+           ['现在','宝剑三',true,'心痛在慢慢愈合，但有些话还没有真正说开。'],
+           ['未来','节制',false,'需要重新调配距离、沟通与彼此的节奏。']],
+    story:'牌面没有直接判“该分”或“该合”，而是显示：有感情基础、伤口正在恢复、下一步取决于能否建立新的相处比例。值不值得，要看两个人是否都愿意换一种方式相处，而不是回到原来的循环里。'
+  },
+  career:{
+    q:'例如：“今年适合换工作吗？”',
+    cards:[['过去','星币八',false,'在现有岗位上积累了扎实的技能与作品。'],
+           ['现在','权杖二',false,'开始眺望更大的方向，仍在比较与规划。'],
+           ['未来','命运之轮',false,'外部会出现窗口，但机会更偏向有准备的人。']],
+    story:'这条线更像“先备好筹码，再顺势移动”：技能是底气，规划正在进行，窗口出现时要接得住。它不鼓励冲动裸辞，也不支持只停在观望——可以先更新简历、谈一次话或做一个小范围尝试。'
+  },
+  money:{
+    q:'例如：“手头紧，什么时候能松一点？”',
+    cards:[['过去','星币五',false,'匮乏感与单一收入来源带来过明显压力。'],
+           ['现在','星币四',true,'过度紧抓或过度保守的花钱习惯开始松动。'],
+           ['未来','星币首牌',false,'一个新的收入、回款或理财机会有机会落地。']],
+    story:'牌面讲的是“紧张 → 调整旧的金钱习惯 → 新的现实入口”。所谓转机对应具体动作：记账看清结构、谈一次价格、启动一个小的增收尝试，而不是等待一笔意外之财。'
+  },
+  health:{
+    q:'例如：“最近总是很累，身体在提醒什么？”',
+    cards:[['过去','权杖九',false,'长期硬撑，疲惫与戒备一直在累积。'],
+           ['现在','宝剑四',false,'需要的是真正停下来休息，而不是换个方式继续熬。'],
+           ['未来','节制',false,'作息、饮食与劳逸的比例调回来后，状态会逐步回稳。']],
+    story:'三张牌指向“透支 → 暂停 → 调节节奏”。塔罗提供的是情绪与生活方式层面的提醒，不能替代诊断；若疲惫持续或伴随具体症状，应及时就医检查。'
+  }
+};
+function renderExample(topic){
+  const box = document.getElementById('readingExampleBody');
+  const title = document.getElementById('egTitle');
+  if(!box) return;
+  const eg = READING_EXAMPLES[topic] || READING_EXAMPLES.general;
+  if(title) title.textContent = `看不懂？看一个${topicText(topic)}的完整示例`;
+  box.innerHTML = `
+    <p class="eg-q">${esc(eg.q)}</p>
+    ${eg.cards.map(([pos,n,rev,mean])=>`
+      <div class="eg-row">
+        <span><b>${esc(pos)}</b>${esc(n)}${rev?'（逆位）':'（正位）'}</span>
+        <span>${esc(mean)}</span>
+      </div>`).join('')}
+    <p class="eg-story">${esc(eg.story)}</p>
+    <p class="eg-tip">示例为虚构情境，只演示如何把“牌意 + 位置 + 自己的问题”串成一段话；真实解读以你抽到的牌和当下的感受为准。逆位通常按内化、延迟、过量或未完成来理解，并不是简单的“反义”。</p>`;
+}
+
 function renderReading(rd, locked){
   window.__locked = !!locked;
   window.__currentReading = rd;
@@ -2173,6 +2244,7 @@ function renderReading(rd, locked){
     </article>`).join('');
 
   renderSynth(rd, window.__locked);
+  renderExample(rd.topic);
 }
 
 /* ===================== 记录 ===================== */
