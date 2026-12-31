@@ -449,6 +449,25 @@ footer p{margin:0}
 .plan .pprice{font-family:var(--serif);font-size:26px;color:var(--gold-2);letter-spacing:.02em;line-height:1.1;margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .plan .pprice em{font-style:normal;font-family:var(--sans);font-size:11px;color:var(--dim);letter-spacing:.06em}
 .modal .mrow .ghost{flex:1;margin:0}
+.modal.guide{width:min(680px,100%);max-height:86vh;overflow-y:auto;padding:26px 26px 22px}
+.g-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 4px}
+.g-flow span{font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);border:1px solid rgba(217,183,121,.3);
+  border-radius:999px;padding:3px 10px;background:rgba(217,183,121,.06)}
+.g-flow i{font-style:normal;color:#6d6483;font-size:11px}
+.g-sec{margin-top:15px;padding-top:14px;border-top:1px solid rgba(217,183,121,.13)}
+.g-sec h4{margin:0 0 7px;font-family:var(--serif);font-size:14.5px;letter-spacing:.1em;color:var(--gold-2);font-weight:600}
+.g-sec h4 b{color:var(--gold);font-weight:600;margin-right:8px}
+.g-sec p{margin:6px 0;font-size:12.5px;line-height:1.9;color:var(--dim)}
+.g-sec ul{margin:6px 0;padding-left:18px}
+.g-sec li{font-size:12.5px;line-height:1.9;color:var(--dim);margin:4px 0}
+.g-qa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.g-qa .bad{color:#c9a0a0;font-size:12.5px}
+.g-qa .arrow{color:var(--gold);font-size:12px}
+.g-qa .good{color:#aebfa6;font-size:12.5px}
+@media(max-width:560px){.modal.guide{padding:22px 18px 18px}
+  .g-qa{flex-direction:column;align-items:flex-start;gap:4px}
+  .g-qa .arrow{transform:rotate(90deg)}}
 .ready-slot{height:86px;display:flex;align-items:center;justify-content:center;margin:16px 0 2px}
 .ready-count{font-family:var(--serif);font-size:68px;line-height:1;color:var(--gold);letter-spacing:.04em; text-shadow:0 0 34px rgba(217,183,121,.38)}
 .ready-count.tick{animation:readyPulse .95s ease-out both}
@@ -504,6 +523,7 @@ footer p{margin:0}
   <div class="brand"><svg><use href="#ico-glow"/></svg><span>幽曜塔罗</span></div>
   <div class="top-actions">
     <button class="ghost" id="btnTip">☕ 请我喝奶茶</button>
+    <button class="ghost" id="btnGuide">玩法指南</button>
     <button class="ghost" id="btnAtlas">塔罗牌组</button>
     <button class="ghost" id="btnHistory">占卜记录</button>
   </div>
@@ -609,6 +629,64 @@ footer p{margin:0}
       <button class="ghost" id="pickNo">取消</button>
       <button class="cta" id="pickYes">确定</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="guideMask">
+  <div class="modal guide" role="dialog" aria-modal="true" aria-label="玩法指南">
+    <button class="icon-btn mclose" id="btnGuideClose" aria-label="关闭">✕</button>
+    <h3>塔罗玩法指南</h3>
+    <p class="mdesc">塔罗不是替你写定结局的答案机，而是一套帮你梳理情绪与处境的图像语言。下面是通用玩法，也是本应用的完整操作流程。</p>
+    <div class="g-flow">
+      <span>提问</span><i>→</i><span>静心</span><i>→</i><span>选阵</span><i>→</i>
+      <span>抽牌</span><i>→</i><span>翻牌</span><i>→</i><span>解读</span>
+    </div>
+
+    <section class="g-sec">
+      <h4><b>一</b>认识一副牌</h4>
+      <p>一副韦特系塔罗共 78 张：22 张大阿卡纳对应较大的人生主题与阶段转折；56 张小阿卡纳对应日常处境，又分为四个花色——权杖主行动与热情，圣杯主情感与关系，宝剑主思绪、沟通与冲突，星币主工作、金钱、身体与现实资源。</p>
+    </section>
+
+    <section class="g-sec">
+      <h4><b>二</b>把问题问清楚</h4>
+      <p>一次只问一件事，尽量问“我可以怎么做”，而不是要求一个固定不变的结局；需要时可以加上时间范围。问题越具体，牌位与解读越容易聚焦，例如：</p>
+      <div class="g-qa"><span class="bad">“我会不会成功？”</span><span class="arrow">→</span><span class="good">“我可以做些什么，让这件事更顺利？”</span></div>
+      <div class="g-qa"><span class="bad">“他到底爱不爱我？”</span><span class="arrow">→</span><span class="good">“在这段关系里，我需要先看清什么？”</span></div>
+    </section>
+
+    <section class="g-sec">
+      <h4><b>三</b>静心、洗牌与选牌阵</h4>
+      <ul>
+        <li>先选主题与牌阵。新手推荐「时间之流」（过去／现在／未来）或「问题透视」（现状／阻碍／建议）这类三张牌阵；熟悉后再尝试凯尔特十字等十张大牌阵。</li>
+        <li>点「准备好了」，在十秒倒计时里默念问题、让思绪安静下来，再开始抽牌。</li>
+        <li>洗牌没有唯一“正确”手法，像扑克那样洗、或把牌摊开搅乱都可以，关键是专注在问题上；切牌、分叠更多是帮助收心的仪式，而非决定吉凶的机关。</li>
+      </ul>
+    </section>
+
+    <section class="g-sec">
+      <h4><b>四</b>抽牌、换牌与翻牌</h4>
+      <ul>
+        <li>牌会以扇形铺开：手机左右滑动，电脑上可按住牌堆拖动浏览。</li>
+        <li>点一下让牌伸出，再点一下确认放入牌盘；全部选定前，点牌盘上已选的牌可以更换。</li>
+        <li>齐了之后点「确定选定的牌」，再逐张翻开。逆位（颠倒出现的牌）通常读作该牌能量受阻、过度或不足，或是它被忽略的一面，并不是正位含义的简单反义；初学者也可以先只按正位解读。</li>
+      </ul>
+    </section>
+
+    <section class="g-sec">
+      <h4><b>五</b>把牌连成一段解读</h4>
+      <ul>
+        <li>先看第一眼的画面感受：颜色、人物、符号里什么最吸引你？再对照牌意、它所在的位置（如过去、阻碍、建议），以及牌与牌之间的呼应。</li>
+        <li>“未来”位置呈现的是按当下趋势可能展开的方向，不是无法更改的判决；你的选择和行动仍会改变结果。</li>
+        <li>解读末尾附有同主题的完整示例，不知道怎么把牌意、位置和问题串起来时可以展开参考；示例为虚构示范，不是标准答案。</li>
+      </ul>
+    </section>
+
+    <section class="g-sec">
+      <h4><b>六</b>几个小建议</h4>
+      <p>不必因为结果不合心意就反复抽同一个问题，那往往只会放大焦虑；可以记录每次的问题与牌面，过一段时间再回看印证。塔罗适合用于自我觉察与娱乐，最终的决定始终在你自己手里。</p>
+    </section>
+
+    <div class="mrow"><button class="cta" id="btnGuideOk">我知道了</button></div>
   </div>
 </div>
 
@@ -2700,6 +2778,21 @@ refreshLicUI();
 initSky();
 initHome();
 
+</script>
+<script>
+(function(){
+  var m=document.getElementById('guideMask');
+  if(!m) return;
+  function close(){ m.classList.remove('on'); }
+  var b=document.getElementById('btnGuide');
+  if(b) b.addEventListener('click', function(){ m.classList.add('on'); });
+  var c=document.getElementById('btnGuideClose');
+  var o=document.getElementById('btnGuideOk');
+  if(c) c.addEventListener('click', close);
+  if(o) o.addEventListener('click', close);
+  m.addEventListener('click', function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
 </script>
 </body>
 </html>
