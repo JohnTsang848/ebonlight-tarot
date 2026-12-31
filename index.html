@@ -645,6 +645,7 @@ footer p{margin:0}
     <section class="g-sec">
       <h4><b>一</b>认识一副牌</h4>
       <p>一副韦特系塔罗共 78 张：22 张大阿卡纳对应较大的人生主题与阶段转折；56 张小阿卡纳对应日常处境，又分为四个花色——权杖主行动与热情，圣杯主情感与关系，宝剑主思绪、沟通与冲突，星币主工作、金钱、身体与现实资源。</p>
+      <p>详情请到<a href="javascript:void(0)" id="guideToAtlas" style="color:var(--gold);border-bottom:1px solid rgba(217,183,121,.4);cursor:pointer">「塔罗牌组」</a>了解每一张塔罗牌的意义。</p>
     </section>
 
     <section class="g-sec">
@@ -2790,6 +2791,11 @@ initHome();
   var o=document.getElementById('btnGuideOk');
   if(c) c.addEventListener('click', close);
   if(o) o.addEventListener('click', close);
+  var ga=document.getElementById('guideToAtlas');
+  if(ga) ga.addEventListener('click', function(){
+    close();
+    if(typeof openAtlas==='function'){ try{ openAtlas(); }catch(e){} }
+  });
   m.addEventListener('click', function(e){ if(e.target===m) close(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
 })();
